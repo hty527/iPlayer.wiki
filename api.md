@@ -1,6 +1,6 @@
 #### 一、常用功能使用说明
 ##### 1、播放器的所有api
-* 请阅读IVideoPlayerControl
+* 1.1、请阅读IVideoPlayerControl
 ##### 2、自定义Controller及UI交互组件
 ###### 2.1、自定义Controller
 * 2.1.1、所有自定义Controller需继承BaseController，若您的Controll需要支持手势交互，请继承GestureController。
