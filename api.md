@@ -28,16 +28,16 @@
 ###### 3.1.2、设置Controller
 ```
         VideoController controller=new VideoController(videoPlayer.getContext());
-        BasePlayer.setController(controller);//将控制器绑定到播放器
+        mVideoPlayer.setController(controller);//将控制器绑定到播放器
         //或使用SDK内置的
-        BasePlayer.initController();
+        mVideoPlayer.initController();
 ```
 ##### 3.2、自定义UI交互组件
 * SDK提供了一套标题栏、底部控制栏、播放器状态(网络提示、播放失败)、播放完成、手势交互相应处理、Window窗口、列表模式 等UI交互组件。Controller的任意UI交互组件均支持自定义。
 如需自定义请继承BaseControllerWidget，请阅读IControllerView提供的API来实现自己的交互。
 ```
         //添加自定义组件到控制器
-        BaseController.addControllerWidget(IControllerView)
+        mController.addControllerWidget(IControllerView)
 ```
 ###### 3.2.1、自定义UI交互组件的使用
 * 或请参考Demo中的VideoPlayerActivity类
@@ -166,6 +166,67 @@
         videoPlayer.startFullScreen();//开启全屏播放
         videoPlayer.playOrPause();//开始异步准备播放
 ```
+#### 5、窗口播放
+##### 5.1、Activity级别悬浮窗
+* 5.1.1、Activity级别悬浮窗无需悬浮窗权限，可在任意位置启动Activity级别悬浮窗窗口播放。
+```
+        //startWindow支持多参传入，请阅读api。参数1：给窗口设置一个圆角，参数2：给窗口设置一个背景色
+        mVideoPlayer.startWindow(ScreenUtils.getInstance().dpToPxInt(3f), Color.parseColor("#99000000"));
+```
+##### 5.2、全局悬浮窗
+###### 5.2.1、启动全局悬浮窗播放
+* 5.2.1.1、全局悬浮窗需要SYSTEM_ALERT_WINDOW权限，SDK内部会自动检测和申请SYSTEM_ALERT_WINDOW权限。可在任意位置开启悬浮窗窗口播放。
+``` 
+        //1、申明SYSTEM_ALERT_WINDOW权限
+        <!--如您的播放器需要支持全局悬浮窗窗口播放请申明此权限-->
+        <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+        //2、开启全局悬浮窗窗口播放，startGlobalWindow支持多参传入，请阅读api。参数1：给窗口设置一个圆角，参数2：给窗口设置一个背景色
+        boolean globalWindow = mVideoPlayer.startGlobalWindow(ScreenUtils.getInstance().dpToPxInt(3), Color.parseColor("#99000000"));
+```
+###### 5.2.2、全局悬浮窗点击事件处理
+* 5.2.2.1、SDK内部提供了监听悬浮窗窗口播放器的关闭、点击回调监听器
+```
+        1、在Application中注册监听器
+        IWindowManager.getInstance().setOnWindowActionListener(new OnWindowActionListener() {
+            
+            //悬浮窗扣拖动事件
+            @Override
+            public void onMovie(float x, float y) {
+
+            }
+
+            //点击了悬浮窗口播放器
+            @Override
+            public void onClick(BasePlayer basePlayer, Object coustomParams) {//设置的自定义参数会回调至此
+                Logger.d(TAG,"onClick-->coustomParams:"+coustomParams);
+                
+            }
+
+            //点击了悬浮窗口播放器的关闭按钮
+            @Override
+            public void onClose() {
+                Logger.d(TAG,"onClose-->");
+                IWindowManager.getInstance().quitGlobaWindow();//关闭悬浮窗播放器窗口
+            }
+        });
+
+        2、在启动全局悬浮窗窗口播放器播放成功后，设置自定义参数(在点击悬浮窗时转场到Activity继续播放时需要)
+        IWindowManager.getInstance().setCoustomParams(coustomParams);
+
+        3、点击悬浮窗的全屏按钮后会回调至第1步的onClick中。
+```
+* 5.2.2.2、如果设置了setOnWindowActionListener需要在收到onClose回调后关闭悬浮窗，未设置SDK内部会自定关闭。
+#### 6、多播放器同时播放
+* 6.1、SDK内部默认只支持单个播放器同时播放，如需支持多播放器同时工作，需要设置允许播放器同时播放。
+```
+        //告诉播放器不要处理音频焦点丢失事件，播放器内部即可支持多播放器同时播放
+        IVideoManager.getInstance().setInterceptTAudioFocus(false);
+
+```
+
+##### 6.1、横竖屏切换
+
 #### 二、注意点
 
 * 5.全屏播放功能清单文件配置：如果播放器需要横屏播放,需要在Activity清单文件配置如下属性：</br>
