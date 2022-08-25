@@ -1,25 +1,45 @@
 ### 一、常用功能使用说明
 #### 1、播放器的所有api
 * 1.1、请阅读IVideoPlayerControl
-#### 2、自定义Controller及UI交互
-##### 2.1、自定义Controller
-###### 2.1.1、继承BaseController实现自己的控制器
-* 2.1.1.1、若您的Controll需要支持手势交互，请继承GestureController
-###### 2.1.2、设置Controller
+#### 2、自定义解码器
+* 2.1、SDK支持自定义解码器，内部默认使用MediaPlayer解码器，Demo中内置了两套自定义解码器的使用,请参考：JkMediaPlayer\ExoMediaPlayer
+```
+        /**
+         * 如果使用自定义解码器则必须实现setOnPlayerActionListener并返回一个多媒体解码器
+         */
+        mVideoPlayer.setOnPlayerActionListener(new OnPlayerEventListener() {
+
+            @Override
+            public AbstractMediaPlayer createMediaPlayer() {
+                if(1==MEDIA_CORE){
+                    return new JkMediaPlayer(VideoPlayerActivity.this);//IJK解码器
+                }else if(2==MEDIA_CORE){
+                    return new ExoMediaPlayer(VideoPlayerActivity.this);//EXO解码器
+                }else{
+                    return null;//返回null时,SDK内部会自动使用系统MediaPlayer解码器,自定义解码器请参考Demo中的JkMediaPlayer或ExoMediaPlayer类
+                }
+            }
+        });
+```
+#### 3、自定义Controller及UI交互
+##### 3.1、自定义Controller
+###### 3.1.1、继承BaseController实现自己的控制器
+* 3.1.1.1、若您的Controll需要支持手势交互，请继承GestureController
+###### 3.1.2、设置Controller
 ```
         VideoController controller=new VideoController(videoPlayer.getContext());
         BasePlayer.setController(controller);//将控制器绑定到播放器
         //或使用SDK内置的
         BasePlayer.initController();
 ```
-##### 2.2、自定义UI交互组件
+##### 3.2、自定义UI交互组件
 * SDK提供了一套标题栏、底部控制栏、播放器状态(网络提示、播放失败)、播放完成、手势交互相应处理、Window窗口、列表模式 等UI交互组件。Controller的任意UI交互组件均支持自定义。
 如需自定义请继承BaseControllerWidget，请阅读IControllerView提供的API来实现自己的交互。
 ```
         //添加自定义组件到控制器
         BaseController.addControllerWidget(IControllerView)
 ```
-###### 2.2.1、自定义UI交互组件的使用
+###### 3.2.1、自定义UI交互组件的使用
 * 或请参考Demo中的VideoPlayerActivity类
 ```
         /**
@@ -73,14 +93,14 @@
         //将自定义交互组件添加到控制器
         mController.addControllerWidget(toolBarView,functionBarView,gestureView,completionView,statusView,loadingView,windowView);
 ```
-###### 2.2.2、引用自定义组件对象
+###### 3.2.2、引用自定义组件对象
 * 在列表跳转到Activity转场播放、开启悬浮窗后转场到Activity等场景下，需要找到此前初始化播放器时设置的自定义交互UI组件。如下所示：
 ```
-        1、在添加控制器时，可调用BaseController的addControllerWidget(IControllerView controllerView,String target)两参方法
-           或在addControllerWidget之前设置Target，如：
+        //1、在添加控制器时，可调用BaseController的addControllerWidget(IControllerView controllerView,String target)两参方法
+        //   或在addControllerWidget之前设置Target，如：
         ControlToolBarView controlToolBarView=new ControlToolBarView(this);
         controlToolBarView.setTarget(“target”);
-        2、在需要使用此前添加的UI组件地方：
+        //2、在需要使用此前添加的UI组件地方：
         IControllerView controllerView = controller.findControlWidgetByTag(IVideoController.TARGET_CONTROL_TOOL);
         if(null!=controllerView&&controllerView instanceof ControlToolBarView){
             ControlToolBarView controlToolBarView= (ControlToolBarView) controllerView;
@@ -98,13 +118,13 @@
             });
         }
 ```
-#### 3、全屏播放
-##### 3.1、横竖屏切换
+#### 4、全屏播放
+##### 4.1、横竖屏切换
 * 支持横竖屏切换播放，需在AndroidManifest中所在的Activity申明如下属性：
 ```
         android:configChanges="orientation|screenSize"
 ```
-##### 3.2、直接启动全屏播放
+##### 4.2、直接启动全屏播放
 * SDK支持在任意位置直接启动全屏播放,如：
 ```
         VideoPlayer videoPlayer = new VideoPlayer(this);
