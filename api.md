@@ -1,20 +1,20 @@
-#### 一、常用功能使用说明
-##### 1、播放器的所有api
+### 一、常用功能使用说明
+#### 1、播放器的所有api
 * 1.1、请阅读IVideoPlayerControl
-##### 2、自定义Controller及UI交互组件
-###### 2.1、自定义Controller
-* 2.1.1、所有自定义Controller需继承BaseController，若您的Controll需要支持手势交互，请继承GestureController。
-* 2.1.2、自定义Controller的使用
+#### 2、自定义Controller及UI交互组件
+##### 2.1、自定义Controller
+###### 2.1.1、所有自定义Controller需继承BaseController，若您的Controll需要支持手势交互，请继承GestureController。
+###### 2.1.2、自定义Controller的使用
 ```
         VideoController controller=new VideoController(videoPlayer.getContext());
         BasePlayer.setController(controller);//将控制器绑定到播放器
         //或使用SDK内置的
         BasePlayer.initController();
 ```
-###### 2.2、自定义UI交互组件
-* 2.2.1、SDK提供了一套标题栏、底部控制栏、播放器状态(网络提示、播放失败)、播放完成、手势交互相应处理、Window窗口、列表模式 等UI交互组件。Controller的任意UI交互组件均支持自定义。
+##### 2.2、自定义UI交互组件
+###### 2.2.1、SDK提供了一套标题栏、底部控制栏、播放器状态(网络提示、播放失败)、播放完成、手势交互相应处理、Window窗口、列表模式 等UI交互组件。Controller的任意UI交互组件均支持自定义。
 如需自定义请继承BaseControllerWidget，请阅读IControllerView提供的API来实现自己的交互。
-* 2.2.2、自定义UI交互组件的使用(请参考Demo中的VideoPlayerActivity类)
+###### 2.2.2、自定义UI交互组件的使用(请参考Demo中的VideoPlayerActivity类)
 ```
         /**
          * 1、给播放器设置一个控制器
