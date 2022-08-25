@@ -1,11 +1,11 @@
 ### 一、常用功能使用说明
 #### 1、播放器的所有api
 * 1.1、请阅读IVideoPlayerControl
-#### 2、自定义Controller及UI交互组件
+#### 2、自定义Controller及UI交互
 ##### 2.1、自定义Controller
 ###### 2.1.1、继承BaseController实现自己的控制器
 * 2.1.1.1、若您的Controll需要支持手势交互，请继承GestureController
-###### 2.1.2、自定义Controller的使用
+###### 2.1.2、设置Controller
 ```
         VideoController controller=new VideoController(videoPlayer.getContext());
         BasePlayer.setController(controller);//将控制器绑定到播放器
@@ -66,6 +66,7 @@
         ControlStatusView statusView=new ControlStatusView(this);//移动网络播放提示、播放失败、试看完成
         ControlLoadingView loadingView=new ControlLoadingView(this);//加载中、开始播放
         ControWindowView windowView=new ControWindowView(this);//悬浮窗窗口播放器的窗口样式
+        //将自定义交互组件添加到控制器
         mController.addControllerWidget(toolBarView,functionBarView,gestureView,completionView,statusView,loadingView,windowView);
 ```
 
