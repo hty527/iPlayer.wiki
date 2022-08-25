@@ -15,6 +15,10 @@
 ##### 2.2、自定义UI交互组件
 * SDK提供了一套标题栏、底部控制栏、播放器状态(网络提示、播放失败)、播放完成、手势交互相应处理、Window窗口、列表模式 等UI交互组件。Controller的任意UI交互组件均支持自定义。
 如需自定义请继承BaseControllerWidget，请阅读IControllerView提供的API来实现自己的交互。
+```
+        //添加自定义组件到控制器
+        BaseController.addControllerWidget(IControllerView)
+```
 ###### 2.2.1、自定义UI交互组件的使用
 * 或请参考Demo中的VideoPlayerActivity类
 ```
@@ -69,16 +73,39 @@
         //将自定义交互组件添加到控制器
         mController.addControllerWidget(toolBarView,functionBarView,gestureView,completionView,statusView,loadingView,windowView);
 ```
+###### 2.2.2、引用自定义组件对象
+* 在列表跳转到Activity转场播放、开启悬浮窗后转场到Activity等场景下，需要找到此前初始化播放器时设置的自定义交互UI组件。如下所示：
+```
+        1、在添加控制器时，可调用BaseController的addControllerWidget(IControllerView controllerView,String target)两参方法
+           或在addControllerWidget之前设置Target，如：
+        ControlToolBarView controlToolBarView=new ControlToolBarView(this);
+        controlToolBarView.setTarget(“target”);
+        2、在需要使用此前添加的UI组件地方：
+        IControllerView controllerView = controller.findControlWidgetByTag(IVideoController.TARGET_CONTROL_TOOL);
+        if(null!=controllerView&&controllerView instanceof ControlToolBarView){
+            ControlToolBarView controlToolBarView= (ControlToolBarView) controllerView;
+            controlToolBarView.showMenus(true,true,true);
+            controlToolBarView.setOnToolBarActionListener(new ControlToolBarView.OnToolBarActionListener() {
+                @Override
+                public void onWindow() {
+                    
+                }
 
-##### 全屏播放
-
-###### 横竖屏切换
+                @Override
+                public void onMenu() {
+                   
+                }
+            });
+        }
+```
+#### 3、全屏播放
+##### 3.1、横竖屏切换
 * 支持横竖屏切换播放，需在AndroidManifest中所在的Activity申明如下属性：
 ```
         android:configChanges="orientation|screenSize"
 ```
-###### 直接启动全屏播放
-* SDK支持在任意位置直接启动全屏播放,只需要：
+##### 3.2、直接启动全屏播放
+* SDK支持在任意位置直接启动全屏播放,如：
 ```
         VideoPlayer videoPlayer = new VideoPlayer(this);
         videoPlayer.setBackgroundColor(Color.parseColor("#000000"));
