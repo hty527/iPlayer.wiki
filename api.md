@@ -2,6 +2,18 @@
 ### 一、常用功能使用说明
 #### 1、播放器API
 * 1.1、请阅读[IVideoPlayerControl][1]
+* 1.2、常用API
+```
+    mVideoPlayer.setZoomModel(IMediaPlayer.MODE_ZOOM_TO_FIT);//居中显示,定宽等高 (更多缩放模式请参考IMediaPlayer设置)
+    mVideoPlayer.setLoop(true);//是否循环播放
+    mVideoPlayer.setProgressCallBackSpaceMilliss(300);//设置进度条回调间隔时间(毫秒)
+    mVideoPlayer.setSoundMute(false);//是否开启静音播放
+    mVideoPlayer.setSpeed(1.0f);//设置播放倍速(默认正常即1.0f，区间：0.5f-2.0f)
+    mVideoPlayer.setMirror(false);//是否镜像显示
+    mVideoPlayer.setMobileNetwork(false);//移动网络下是否允许播放网络视频,需要声明权限：<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    mVideoPlayer.setInterceptTAudioFocus(true);//是否监听音频焦点状态，设置为true后SDK在监听焦点丢失时自动暂停播放
+    mVideoPlayer.setPlayCompletionRestoreDirection(true);//横屏状态下播放完成是否自动还原到竖屏状态,默认为true
+```
 #### 2、控制器API
 * 2.1、请阅读[IVideoController][2]
 #### 3、交互组件API
@@ -386,7 +398,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 ```
 
-#### 3、全局悬浮窗口播放失败
+#### 3、全局悬浮窗播放失败
 * 请检查AndroidManifest文件中是否声明SYSTEM_ALERT_WINDOW权限
 ```
     <!--如您的播放器需要支持全局悬浮窗窗口播放请申明此权限-->
