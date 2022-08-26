@@ -2,7 +2,7 @@
 ### 一、常用功能使用说明
 #### 1、播放器API
 * 1.1、请阅读 **[IVideoPlayerControl]** 接口类 
-[IVideoPlayerControl]: https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoPlayerControl.java "IVideoPlayerControl"
+[IVideoPlayerControl]: https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoPlayerControl.java
 #### 2、控制器API
 * 2.1、请阅读 **[IVideoController]** 接口类
 [IVideoController]: https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoController.java "IVideoController"
