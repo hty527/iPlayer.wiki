@@ -12,12 +12,13 @@
 [3]:https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IControllerView.java "IControllerView"
 
 #### 4、自定义解码器
-* 4.1、SDK默认使用MediaPlayer解码器，Demo中示例了两套自定义解码器的使用,请参考：[JkMediaPlayer][1]和[ExoMediaPlayer][2]
+* 4.1、SDK默认使用MediaPlayer解码器，Demo中示例了两套自定义解码器的使用,请参考：[JkMediaPlayer][3]和[ExoMediaPlayer][4]
 
-[1]:https://github.com/hty527/iPlayer/blob/main/app/src/main/java/com/android/videoplayer/media/JkMediaPlayer.java "JkMediaPlayer"
-[2]:https://github.com/hty527/iPlayer/blob/main/app/src/main/java/com/android/videoplayer/media/ExoMediaPlayer.java "ExoMediaPlayer"
+[3]:https://github.com/hty527/iPlayer/blob/main/app/src/main/java/com/android/videoplayer/media/JkMediaPlayer.java "JkMediaPlayer"
+[4]:https://github.com/hty527/iPlayer/blob/main/app/src/main/java/com/android/videoplayer/media/ExoMediaPlayer.java "ExoMediaPlayer"
 
 ```
+    int MEDIA_CORE=1;
     /**
      * 如果使用自定义解码器则必须实现setOnPlayerActionListener并返回一个多媒体解码器
      */
@@ -37,9 +38,11 @@
 ```
 #### 5、自定义UI交互组件
 ##### 5.1、自定义Controller
-* 5.1.1、继承BaseController实现自己的控制器，如需手势交互，请继承GestureController
+* 5.1.1、继承[BaseController][5]实现自己的控制器，如需手势交互，请继承[GestureController][6]
 * 5.1.2、设置控制器到播放器
 
+[5]:https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/base/BaseController.java "BaseController"
+[6]:https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/controller/GestureController.java "GestureController"
 ```
     VideoController controller=new VideoController(videoPlayer.getContext());
     mVideoPlayer.setController(controller);//将控制器绑定到播放器
