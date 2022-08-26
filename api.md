@@ -16,6 +16,12 @@
 ```
 #### 2、控制器API
 * 2.1、请阅读[IVideoController][2]
+* 2.2、常用API
+```
+    mController.setTitle("测试地址播放");//视频标题(默认控制器横屏状态下可见)
+    mController.setPreViewTotalDuration("3600");//注意:设置虚拟总时长(一旦设置播放器内部走片段试看流程)，试看结束回调至OnControllerEventListener的onCompletion()方法
+    mController.setPlayerScene(IVideoController.SCENE_NOIMAL);//设置控制器应用场景
+```
 #### 3、交互组件API
 * 3.1、请阅读[IControllerView][3]
 
@@ -72,8 +78,11 @@
      * 1、给播放器设置一个控制器
      */
     mController = new VideoController(mVideoPlayer.getContext());
-    //mController.setCanTouchInPortrait(false);//竖屏状态下是否开启手势交互,内部默认允许
     //mController.showLocker(true);//横屏状态下是否启用屏幕锁功能,默认开启
+    //mController.setCanTouchInPortrait(true);//竖屏状态下是否开启手势交互,内部默认允许
+    //mController.setCanTouchPosition(true);//设置是否可以滑动调节进度，默认可以
+    //mController.setGestureEnabled(true);//是否开启手势控制，默认关闭，关闭之后，手势调节进度，音量，亮度功能将关闭
+    //mController.setDoubleTapTogglePlayEnabled(true);//是否开启双击播放/暂停，默认关闭
     mVideoPlayer.setController(mController);//绑定控制器到播放器
 
     /**
