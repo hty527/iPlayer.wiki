@@ -1,9 +1,9 @@
 ## 文档和功能介绍
 ### 一、常用功能使用说明
-#### 1、播放器的所有api
-* 1.1、请阅读IVideoPlayerControl
+#### 1、播放器功能API
+* 1.1、请阅读IVideoPlayerControl接口类
 #### 2、自定义解码器
-* 2.1、SDK支持自定义解码器，内部默认使用MediaPlayer解码器，Demo中内置了两套自定义解码器的使用,请参考：JkMediaPlayer\ExoMediaPlayer
+2.1、SDK支持自定义解码器，内部默认使用MediaPlayer解码器，Demo中内置了两套自定义解码器的使用,请参考：JkMediaPlayer\ExoMediaPlayer
 ```
         /**
          * 如果使用自定义解码器则必须实现setOnPlayerActionListener并返回一个多媒体解码器
