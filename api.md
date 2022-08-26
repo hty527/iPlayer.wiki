@@ -248,6 +248,7 @@
         controller.addControllerWidget(controPerviewView);
 ```
 #### 9、连续播放
+* 可参考Demo中的VideoListPlayerActivity类
 ```
         //1、mVideoPlayer.setLoop(false);//连续播放模式下只能设置为false
         //2、实现连续播放可在收到播放完成时切换视频流
@@ -280,12 +281,25 @@
 ```
 #### 10、转场衔接播放
 ###### 10.1、列表转场
-
+* 10.1.1、列表转场衔接继续播放原理：
+```
+        1、点击跳转到新的界面时将播放器从父容器中移除，并保存到全局变量
+        2、将全局变量播放器对象添加到新的ViewGroup容器
+        3、回到列表界面时如果播放的视频源没有被切换,关闭当前Activity不要销毁播放器,将播放器从当前父容器中移除
+        4、重新添加到列表界面的此前正在播放的item中的ViewGroup中
+```
+* 10.1.2、列表转场衔接继续播放实现：主要参考Demo中的ListPlayerChangedFragment、ListPlayerFragment、VideoDetailsActivity类
+``` 
+        1、开始播放：参考ListPlayerFragment类的startPlayer()方法，注意标记当前mCurrentPosition和mPlayerContainer
+        2、点击item跳转：参考ListPlayerChangedFragment类的onItemClick()方法，跳转到新的Activity
+        3、新的Activity接收播放器继续播放：参考VideoDetailsActivity类的initPlayer方法，根据mIsChange变量来确认是否处理转场播放。
+        4、新的Activity销毁：新的Activity在关闭时如果播放器视频地址未被切换，则在onDestroy中不要销毁播放器，参考：VideoDetailsActivity类的onDestroy
+        5、回到列表界面：如果处理了第4步，在回到列表界面时接收并处理播放器，参考：ListPlayerChangedFragment类的onActivityResult方法和ListPlayerFragment类的recoverPlayerParent方法
+```
 ###### 10.2、悬浮窗转场
-
-
-### 二、异常及注意点
-#### 1、全屏和小窗口播放无效
+* 10.2.1、全局悬浮窗窗口播放器转场到新的Activity请参考：Demo WindowGlobalPlayerActivity类的initPlayer方法或VideoDetailsActivity类的initPlayer方法
+### 二、异常现象及注意点
+#### 1、全屏、小窗口播放无效
 * 从列表或全局悬浮窗窗口转场跳转到Activity衔接继续播放场景下全屏、小窗口播放时全屏功能、手势设置屏幕亮度等和Activity相关的功能会失效。是因为播放器在上一个Activity创建并被添加到上一个Activity 的Window中，此时全屏、小窗口、屏幕亮度的结果会反馈给上一个Activity，
 解决办法：
 ```
@@ -331,9 +345,9 @@
 ```
 #### 3、混合语言兼容方案
 ##### 3.1、Flutter
-* 将此播放器SDK应用到Android原生和Flutter混合使用时，会出现全屏功能、Activity级别小窗口功能无法使用，解决办法：
+* 将此播放器SDK应用到Android原生和Flutter混合开发使用时，会出现全屏功能、Activity级别小窗、屏幕亮度设置功能无法使用，解决办法：
 ```
         //给播放器设置一个ParentConttext 上下文
         mVideoPlayer.setParentContext(context);上下文传递当前混合语言所在的宿主Activity Context
 ```
-#### 更多文档和功能介绍持续更新中。。。
+#### 更多文档持续更新中...
