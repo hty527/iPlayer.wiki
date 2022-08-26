@@ -2,13 +2,13 @@
 ### 一、常用功能使用说明
 #### 1、播放器API
 * 1.1、请阅读**[IVideoPlayerControl]**接口类 
-[IVideoPlayerControl]: https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoPlayerControl.java
+[IVideoPlayerControl]:https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoPlayerControl.java
 #### 2、控制器API
 * 2.1、请阅读**[IVideoController]**接口类
-[IVideoController]: https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoController.java
+[IVideoController]:https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoController.java
 #### 3、交互组件API
 * 3.1、请阅读**[IControllerView]**接口类
-[IControllerView]: https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IControllerView.java
+[IControllerView]:https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IControllerView.java
 #### 4、自定义解码器
 * 4.1、SDK默认使用MediaPlayer解码器，Demo中示例了两套自定义解码器的使用,请参考：JkMediaPlayer\ExoMediaPlayer
 ```
