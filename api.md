@@ -2,8 +2,12 @@
 ### 一、常用功能使用说明
 #### 1、播放器功能API
 * 1.1、请阅读IVideoPlayerControl接口类
-#### 2、自定义解码器
-* 2.1、SDK默认使用MediaPlayer解码器，Demo中示例了两套自定义解码器的使用,请参考：JkMediaPlayer\ExoMediaPlayer
+#### 2、控制器功能API
+* 2.1、请阅读IVideoController接口类
+#### 3、交互组件API
+* 3.1、请阅读IControllerView接口类
+#### 4、自定义解码器
+* 4.1、SDK默认使用MediaPlayer解码器，Demo中示例了两套自定义解码器的使用,请参考：JkMediaPlayer\ExoMediaPlayer
 ```
         /**
          * 如果使用自定义解码器则必须实现setOnPlayerActionListener并返回一个多媒体解码器
@@ -22,10 +26,10 @@
             }
         });
 ```
-#### 3、自定义UI交互组件
-##### 3.1、自定义Controller
-* 3.1.1、继承BaseController实现自己的控制器，如需手势交互，请继承GestureController
-* 3.1.2、设置控制器到播放器
+#### 5、自定义UI交互组件
+##### 5.1、自定义Controller
+* 5.1.1、继承BaseController实现自己的控制器，如需手势交互，请继承GestureController
+* 5.1.2、设置控制器到播放器
 
 ```
         VideoController controller=new VideoController(videoPlayer.getContext());
@@ -33,10 +37,10 @@
         //或使用SDK内置的
         mVideoPlayer.initController();
 ```
-##### 3.2、自定义UI交互组件
-* 3.2.1、SDK提供了一套标题栏、底部控制栏、播放器状态(网络提示、播放失败)、播放完成、手势交互相应处理、Window窗口、列表模式 等UI交互组件。Controller的任意UI交互组件均支持自定义。
+##### 5.2、自定义UI交互组件
+* 5.2.1、SDK提供了一套标题栏、底部控制栏、播放器状态(网络提示、播放失败)、播放完成、手势交互相应处理、Window窗口、列表模式 等UI交互组件。Controller的任意UI交互组件均支持自定义。
 如需自定义请继承BaseControllerWidget，请阅读IControllerView提供的API来实现自己的交互。
-* 3.2.2、代码示例：
+* 5.2.2、代码示例：
 ```
         /**
          * 1、给播放器设置一个控制器
@@ -89,8 +93,8 @@
         //将自定义交互组件添加到控制器
         mController.addControllerWidget(toolBarView,functionBarView,gestureView,completionView,statusView,loadingView,windowView);
 ```
-##### 3.3、使用自定义组件对象
-* 3.3.1、 在列表跳转到Activity转场播放、开启悬浮窗后转场到Activity等场景下，需要找到此前初始化播放器时设置的自定义交互UI组件。如下所示：
+##### 5.3、使用自定义组件对象
+* 5.3.1、 在列表跳转到Activity转场播放、开启悬浮窗后转场到Activity等场景下，需要找到此前初始化播放器时设置的自定义交互UI组件。如下所示：
 ```
         //1、在添加控制器时，可调用BaseController的addControllerWidget(IControllerView controllerView,String target)两参方法
         //   或在addControllerWidget之前设置Target，如：
@@ -114,14 +118,14 @@
             });
         }
 ```
-#### 4、全屏播放
-##### 4.1、横竖屏切换
-* 4.1.1、支持横竖屏切换播放，需在AndroidManifest中所在的Activity申明如下属性：
+#### 6、全屏播放
+##### 6.1、横竖屏切换
+* 6.1.1、支持横竖屏切换播放，需在AndroidManifest中所在的Activity申明如下属性：
 ```
         android:configChanges="orientation|screenSize"
 ```
-##### 4.2、直接启动全屏播放
-* 4.2.1、SDK支持在任意位置直接启动全屏播放,如：
+##### 6.2、直接启动全屏播放
+* 6.2.1、SDK支持在任意位置直接启动全屏播放,如：
 ```
         VideoPlayer videoPlayer = new VideoPlayer(this);
         videoPlayer.setBackgroundColor(Color.parseColor("#000000"));
@@ -162,16 +166,16 @@
         videoPlayer.startFullScreen();//开启全屏播放
         videoPlayer.playOrPause();//开始异步准备播放
 ```
-#### 5、窗口播放
-##### 5.1、Activity级别悬浮窗
-* 5.1.1、Activity级别悬浮窗无需悬浮窗权限，可在任意位置启动Activity级别悬浮窗窗口播放。
+#### 7、窗口播放
+##### 7.1、Activity级别悬浮窗
+* 7.1.1、Activity级别悬浮窗无需悬浮窗权限，可在任意位置启动Activity级别悬浮窗窗口播放。
 ```
         //startWindow支持多参传入，请阅读api。参数1：给窗口设置一个圆角，参数2：给窗口设置一个背景色
         mVideoPlayer.startWindow(ScreenUtils.getInstance().dpToPxInt(3f), Color.parseColor("#99000000"));
 ```
-##### 5.2、全局悬浮窗
-###### 5.2.1、悬浮窗开启
-* 5.2.1.1、全局悬浮窗需要SYSTEM_ALERT_WINDOW权限，SDK内部会自动检测和申请SYSTEM_ALERT_WINDOW权限。可在任意位置开启悬浮窗窗口播放。
+##### 7.2、全局悬浮窗
+###### 7.2.1、悬浮窗开启
+* 7.2.1.1、全局悬浮窗需要SYSTEM_ALERT_WINDOW权限，SDK内部会自动检测和申请SYSTEM_ALERT_WINDOW权限。可在任意位置开启悬浮窗窗口播放。
 ``` 
         //1、申明SYSTEM_ALERT_WINDOW权限
         <!--如您的播放器需要支持全局悬浮窗窗口播放请申明此权限-->
@@ -180,8 +184,8 @@
         //2、开启全局悬浮窗窗口播放，startGlobalWindow支持多参传入，请阅读api。参数1：给窗口设置一个圆角，参数2：给窗口设置一个背景色
         boolean globalWindow = mVideoPlayer.startGlobalWindow(ScreenUtils.getInstance().dpToPxInt(3), Color.parseColor("#99000000"));
 ```
-###### 5.2.2、悬浮窗点击
-* 5.2.2.1、SDK内部提供了监听悬浮窗窗口播放器的关闭、点击回调监听器
+###### 7.2.2、悬浮窗点击
+* 7.2.2.1、SDK内部提供了监听悬浮窗窗口播放器的关闭、点击回调监听器
 ```
         1、在Application中注册监听器
         IWindowManager.getInstance().setOnWindowActionListener(new OnWindowActionListener() {
@@ -212,18 +216,18 @@
 
         3、点击悬浮窗的全屏按钮后会回调至第1步的onClick中。
 ```
-* 5.2.2.2、如果设置了setOnWindowActionListener需要在收到onClose回调后关闭悬浮窗，未设置SDK内部会自定关闭。
-#### 6、多播放器同时播放
-* 6.1、SDK内部默认不支持并发播放，如需支持多播放器同时工作，需要设置允许播放器同时播放。
+* 7.2.2.2、如果设置了setOnWindowActionListener需要在收到onClose回调后关闭悬浮窗，未设置SDK内部会自定关闭。
+#### 8、多播放器同时播放
+* 8.1、SDK内部默认不支持并发播放，如需支持多播放器同时工作，需要设置允许播放器同时播放。
 ```
         //告诉播放器忽略音频焦点丢失事件，播放器内部即可支持多播放器同时播放
         IVideoManager.getInstance().setInterceptTAudioFocus(false);
 
 ```
-#### 7、直播拉流
-* 7.1、SDK内部自带的系统MediaPlayer对直播流的拓展仅限于.m3u8格式，如需支持更多的直播流视频格式，请自定义解码器拓展。直播流相关请参考LivePlayerActivity类
-#### 8、收费试看模式
-* 8.1、SDK默认Controller支持试看模式，分两步实现：
+#### 9、直播拉流
+* 9.1、SDK内部自带的系统MediaPlayer对直播流的拓展仅限于.m3u8格式，如需支持更多的直播流视频格式，请自定义解码器拓展。直播流相关请参考LivePlayerActivity类
+#### 10、收费试看模式
+* 10.1、SDK默认Controller支持试看模式，分两步实现：
 ```
         VideoController controller = mVideoPlayer.initController();
         //1、设置虚拟的视频总时长,即可开启试看模式
@@ -247,7 +251,7 @@
         });
         controller.addControllerWidget(controPerviewView);
 ```
-#### 9、连续播放
+#### 11、连续播放
 * 可参考Demo中的VideoListPlayerActivity类
 ```
         //1、mVideoPlayer.setLoop(false);//连续播放模式下只能设置为false
@@ -279,16 +283,16 @@
             }
         });
 ```
-#### 10、转场衔接播放
-###### 10.1、列表转场
-* 10.1.1、列表转场衔接继续播放原理：
+#### 12、转场衔接播放
+###### 12.1、列表转场
+* 12.1.1、列表转场衔接继续播放原理：
 ```
         1、点击跳转到新的界面时将播放器从父容器中移除，并保存到全局变量
         2、将全局变量播放器对象添加到新的ViewGroup容器
         3、回到列表界面时如果播放的视频源没有被切换,关闭当前Activity不要销毁播放器,将播放器从当前父容器中移除
         4、重新添加到列表界面的此前正在播放的item中的ViewGroup中
 ```
-* 10.1.2、列表转场衔接继续播放实现：主要参考Demo中的ListPlayerChangedFragment、ListPlayerFragment、VideoDetailsActivity类
+* 12.1.2、列表转场衔接继续播放实现：主要参考Demo中的ListPlayerChangedFragment、ListPlayerFragment、VideoDetailsActivity类
 ``` 
         1、开始播放：参考ListPlayerFragment类的startPlayer()方法，注意标记当前mCurrentPosition和mPlayerContainer
         2、点击item跳转：参考ListPlayerChangedFragment类的onItemClick()方法，跳转到新的Activity
@@ -296,8 +300,10 @@
         4、新的Activity销毁：新的Activity在关闭时如果播放器视频地址未被切换，则在onDestroy中不要销毁播放器，参考：VideoDetailsActivity类的onDestroy
         5、回到列表界面：如果处理了第4步，在回到列表界面时接收并处理播放器，参考：ListPlayerChangedFragment类的onActivityResult方法和ListPlayerFragment类的recoverPlayerParent方法
 ```
-###### 10.2、悬浮窗转场
-* 10.2.1、全局悬浮窗窗口播放器转场到新的Activity请参考：Demo WindowGlobalPlayerActivity类的initPlayer方法或VideoDetailsActivity类的initPlayer方法
+###### 12.2、悬浮窗转场
+* 12.2.1、全局悬浮窗窗口播放器转场到新的Activity请参考：Demo WindowGlobalPlayerActivity类的initPlayer方法或VideoDetailsActivity类的initPlayer方法
+#### 13、视频缓存
+* Demo的“防抖音”模块支持视频缓存和秒播，请参考PagerPlayerAdapter类的 //开始预加载 和 //结束预加载
 ### 二、异常现象及注意点
 #### 1、全屏、小窗口播放无效
 * 从列表或全局悬浮窗窗口转场跳转到Activity衔接继续播放场景下全屏、小窗口播放时全屏功能、手势设置屏幕亮度等和Activity相关的功能会失效。是因为播放器在上一个Activity创建并被添加到上一个Activity 的Window中，此时全屏、小窗口、屏幕亮度的结果会反馈给上一个Activity，
