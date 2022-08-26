@@ -96,7 +96,7 @@
     mController.addControllerWidget(toolBarView,functionBarView,gestureView,completionView,statusView,loadingView,windowView);
 ```
 ##### 5.3、使用自定义组件对象
-* 5.3.1、 假设播放器在A界面初始化，如何在B界面找到此前在A界面设置的组定义交互组件并应用此组件对象？
+* 5.3.1、 假设播放器在A界面初始化，如何在B界面找到此前在A界面设置的自定义交互组件并应用此组件对象？
 ```
     //1、在给控制器设置自定义交互组件时，可为自定义组件设置target
     ControlToolBarView controlToolBarView=new ControlToolBarView(this);
