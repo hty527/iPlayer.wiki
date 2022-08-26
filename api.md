@@ -102,7 +102,28 @@
     //   或在addControllerWidget之前设置Target，如：
     ControlToolBarView controlToolBarView=new ControlToolBarView(this);
     controlToolBarView.setTarget(“target”);
+    mController.addControllerWidget(controlToolBarView,"toolBar");
     //2、在需要使用此前添加的UI组件地方：
+    IControllerView controllerView = controller.findControlWidgetByTag(IVideoController.TARGET_CONTROL_TOOL);
+    if(null!=controllerView&&controllerView instanceof ControlToolBarView){
+        ControlToolBarView controlToolBarView= (ControlToolBarView) controllerView;
+        controlToolBarView.showMenus(true,true,true);
+        controlToolBarView.setOnToolBarActionListener(new ControlToolBarView.OnToolBarActionListener() {
+            @Override
+            public void onWindow() {
+                
+            }
+
+            @Override
+            public void onMenu() {
+               
+            }
+        });
+    }
+```
+##### 5.4、找到SDK自带UI交互组件
+* 5.4.1、在调用mVideoPlayer.initController();时，SDK内部会为添加的每一个自定义UI组件绑定一个target，所有的target请阅读：IVideoController类。找到某个组件对象方法如下：
+```
     IControllerView controllerView = controller.findControlWidgetByTag(IVideoController.TARGET_CONTROL_TOOL);
     if(null!=controllerView&&controllerView instanceof ControlToolBarView){
         ControlToolBarView controlToolBarView= (ControlToolBarView) controllerView;
