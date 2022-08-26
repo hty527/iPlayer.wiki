@@ -214,10 +214,87 @@
 ```
 * 5.2.2.2、如果设置了setOnWindowActionListener需要在收到onClose回调后关闭悬浮窗，未设置SDK内部会自定关闭。
 #### 6、多播放器同时播放
-* 6.1、SDK内部默认只支持单个播放器同时播放，如需支持多播放器同时工作，需要设置允许播放器同时播放。
+* 6.1、SDK内部默认不支持并发播放，如需支持多播放器同时工作，需要设置允许播放器同时播放。
 ```
-        //告诉播放器不要处理音频焦点丢失事件，播放器内部即可支持多播放器同时播放，SDK内部是默认处理音频焦点丢失事件的
+        //告诉播放器忽略音频焦点丢失事件，播放器内部即可支持多播放器同时播放
         IVideoManager.getInstance().setInterceptTAudioFocus(false);
 
 ```
+#### 7、直播拉流
+* 7.1、SDK内部自带的系统MediaPlayer对直播流的拓展仅限于.m3u8格式，如需支持更多的直播流视频格式，请自定义解码器拓展。直播流相关请参考LivePlayerActivity类
+#### 8、收费试看模式
+* 8.1、SDK默认Controller支持试看模式，分两步实现：
+```
+        VideoController controller = mVideoPlayer.initController();
+        //1、设置虚拟的视频总时长,即可开启试看模式
+        controller.setPreViewTotalDuration(DURATION+"");//注意:设置虚拟总时长(一旦设置控制器部走片段试看流程)
+        //2、添加自己的试看播放完成的交互UI组件
+        ControPerviewView controPerviewView=new ControPerviewView(controller.getContext());
+        controPerviewView.setOnEventListener(new ControPerviewView.OnEventListener() {
+            @Override
+            public void onBuy() {
+                Logger.d(TAG,"单片购买");
+                //如果设置了setPlayCompletionRestoreDirection(false),需先退出横屏
+                mVideoPlayer.isBackPressed();
+            }
+
+            @Override
+            public void onVipBuy() {
+                Logger.d(TAG,"会员价格购买");
+                //如果设置了setPlayCompletionRestoreDirection(false),需先退出横屏
+                mVideoPlayer.isBackPressed();
+            }
+        });
+        controller.addControllerWidget(controPerviewView);
+```
+#### 9、连续播放
+```
+        //1、mVideoPlayer.setLoop(false);//连续播放模式下只能设置为false
+        //2、实现连续播放可在收到播放完成时切换视频流
+        mVideoPlayer.setOnPlayerActionListener(new OnPlayerEventListener() {
+            @Override
+            public AbstractMediaPlayer createMediaPlayer() {
+                return null;
+            }
+
+            @Override
+            public void onPlayerState(PlayerState state, String message) {
+                Logger.d(TAG,"onPlayerState-->state:"+state+",message:"+message);
+                if(null!=mVideoPlayer){
+                    if(PlayerState.STATE_COMPLETION==state){
+                        //尝试播放下一个视频
+                        String url = getUrl(mPosition);
+                        Logger.d(TAG,"onPlayerState-->url:"+url);
+                        if(null!=url){
+                            mVideoPlayer.onReset();
+                            mVideoPlayer.setDataSource(url);
+                            mPosition+=1;
+                            mVideoPlayer.playOrPause();
+                        }else{
+                            Logger.d(TAG,"onPlayerState-->播放到最后一个了");
+                        }
+                    }
+                }
+            }
+        });
+```
+#### 10、转场衔接播放
+###### 10.1、列表转场
+
+###### 10.2、列悬浮窗转场
+
+
+### 一、异常及注意点
+
+例如：
+1、播放器所在的父容器高度大于播放器高度时，退出全屏后播放器会还原到原本父容器的top位置。如果播放器需要在父容器中固定在某个位置，需要给播放器嵌套一层 View并且固定在某个位置。
+2、其他语言兼容方案：将播放器应用到flutter语言实现原生视频播放功能时，会出现无法启动全屏、activity级别悬浮窗小窗口播放，此时需要给播放器设置一个parent context,(下方是api调用示例)
+3、转场场景下全屏、小窗口播放播放问题
+4、自定义UI交互控制器
+5、自定义解码器
+6、多开支持
+7、转场播放
+8、全局悬浮窗点击处理
+9、试看交互
+10、如何找到播放器默认的titleBar组建？
 #### 更多文档和功能介绍持续更新中。。。
