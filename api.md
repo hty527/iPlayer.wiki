@@ -170,7 +170,7 @@
         mVideoPlayer.startWindow(ScreenUtils.getInstance().dpToPxInt(3f), Color.parseColor("#99000000"));
 ```
 ##### 5.2、全局悬浮窗
-###### 5.2.1、启动全局悬浮窗播放
+###### 5.2.1、悬浮窗开启
 * 5.2.1.1、全局悬浮窗需要SYSTEM_ALERT_WINDOW权限，SDK内部会自动检测和申请SYSTEM_ALERT_WINDOW权限。可在任意位置开启悬浮窗窗口播放。
 ``` 
         //1、申明SYSTEM_ALERT_WINDOW权限
@@ -180,7 +180,7 @@
         //2、开启全局悬浮窗窗口播放，startGlobalWindow支持多参传入，请阅读api。参数1：给窗口设置一个圆角，参数2：给窗口设置一个背景色
         boolean globalWindow = mVideoPlayer.startGlobalWindow(ScreenUtils.getInstance().dpToPxInt(3), Color.parseColor("#99000000"));
 ```
-###### 5.2.2、全局悬浮窗点击事件处理
+###### 5.2.2、悬浮窗点击
 * 5.2.2.1、SDK内部提供了监听悬浮窗窗口播放器的关闭、点击回调监听器
 ```
         1、在Application中注册监听器
@@ -216,7 +216,7 @@
 #### 6、多播放器同时播放
 * 6.1、SDK内部默认只支持单个播放器同时播放，如需支持多播放器同时工作，需要设置允许播放器同时播放。
 ```
-        //告诉播放器不要处理音频焦点丢失事件，播放器内部即可支持多播放器同时播放
+        //告诉播放器不要处理音频焦点丢失事件，播放器内部即可支持多播放器同时播放，SDK内部是默认处理音频焦点丢失事件的
         IVideoManager.getInstance().setInterceptTAudioFocus(false);
 
 ```
