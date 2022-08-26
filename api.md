@@ -1,11 +1,14 @@
 ## 文档和功能介绍
 ### 一、常用功能使用说明
-#### 1、播放器功能API
-* 1.1、请阅读IVideoPlayerControl接口类
-#### 2、控制器功能API
-* 2.1、请阅读IVideoController接口类
+#### 1、播放器API
+* 1.1、请阅读**[IVideoPlayerControl]**接口类 
+[IVideoPlayerControl]: https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoPlayerControl.java
+#### 2、控制器API
+* 2.1、请阅读**[IVideoController]**接口类
+[IVideoController]: https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoController.java
 #### 3、交互组件API
-* 3.1、请阅读IControllerView接口类
+* 3.1、请阅读**[IControllerView]**接口类
+[IControllerView]: https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IControllerView.java
 #### 4、自定义解码器
 * 4.1、SDK默认使用MediaPlayer解码器，Demo中示例了两套自定义解码器的使用,请参考：JkMediaPlayer\ExoMediaPlayer
 ```
@@ -96,7 +99,7 @@
     mController.addControllerWidget(toolBarView,functionBarView,gestureView,completionView,statusView,loadingView,windowView);
 ```
 ##### 5.3、使用自定义组件对象
-* 5.3.1、 假设播放器在A界面初始化，如何在B界面找到此前在A界面设置的自定义交互组件并应用此组件对象？
+* 5.3.1、 假设播放器在A界面初始化，如何在B界面找到此前在A界面设置的自定义交互组件并使用此组件对象？
 ```
     //1、在给控制器设置自定义交互组件时，可为自定义组件设置target
     ControlToolBarView controlToolBarView=new ControlToolBarView(this);
@@ -106,7 +109,7 @@
     mController.addControllerWidget(new ControlToolBarView(this),"target");//添加到控制器
 
     //2、根据target寻找自定义交互组件
-    IControllerView controllerView = controller.findControlWidgetByTag("target");
+    IControllerView controllerView = mController.findControlWidgetByTag("target");
     if(null!=controllerView&&controllerView instanceof ControlToolBarView){
         ControlToolBarView controlToolBarView= (ControlToolBarView) controllerView;
         controlToolBarView.showMenus(true,true,true);
