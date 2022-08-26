@@ -353,9 +353,19 @@
 ```
 #### 3、混合语言兼容方案
 ##### 3.1、Flutter
-* 将此播放器SDK应用到Android原生和Flutter混合开发使用时，会出现全屏功能、Activity级别小窗、屏幕亮度设置功能无法使用，解决办法：
+* 3.1.1、将此播放器SDK应用到Android原生和Flutter混合开发使用时，会出现全屏功能、Activity级别小窗、屏幕亮度设置功能无法使用，解决办法：
 ```
         //给播放器设置一个ParentConttext 上下文
         mVideoPlayer.setParentContext(context);上下文传递当前混合语言所在的宿主Activity Context
 ```
+#### 4、VideoController屏幕锁
+##### 4.1、屏幕锁禁用
+* 4.1.1、SDK内部提供的VideoController默认开启了屏幕锁交互，关闭方法：
+```
+        VideoController controller = new VideoController(mVideoPlayer.getContext());
+        controller.showLocker(false);//禁止屏幕锁功能
+```
+##### 4.2、自定义屏幕锁交互
+* 4.2.1、自定义Controller实现自己的屏幕锁交互
+##### 3.1、Flutter
 #### 更多文档持续更新中...
