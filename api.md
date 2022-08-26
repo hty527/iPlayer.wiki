@@ -12,10 +12,10 @@
 [3]:https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IControllerView.java "IControllerView"
 
 #### 4、自定义解码器
-* 4.1、SDK默认使用MediaPlayer解码器，Demo中示例了两套自定义解码器的使用,请参考：[JkMediaPlayer][1]\[ExoMediaPlayer][2]
+* 4.1、SDK默认使用MediaPlayer解码器，Demo中示例了两套自定义解码器的使用,请参考：[JkMediaPlayer][1]和[ExoMediaPlayer][2]
 
-[1]:https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoPlayerControl.java "JkMediaPlayer"
-[2]:https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoController.java "JkMediaPlayer"
+[1]:https://github.com/hty527/iPlayer/blob/main/app/src/main/java/com/android/videoplayer/media/JkMediaPlayer.java "JkMediaPlayer"
+[2]:https://github.com/hty527/iPlayer/blob/main/app/src/main/java/com/android/videoplayer/media/ExoMediaPlayer.java "ExoMediaPlayer"
 
 ```
     /**
