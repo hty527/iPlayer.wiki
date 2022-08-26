@@ -1,11 +1,8 @@
 ## 文档和功能介绍
 ### 一、常用功能使用说明
 #### 1、播放器API
-### 自定义解码器、自定义UI交互组件、悬浮窗口播放等功能请阅读：**[接入文档]**
-[接入文档]: https://github.com/hty527/iPlayer/wiki/api "接入文档"
-
-* 1.1、请阅读 **[IVideoPlayerControl]**
-[IVideoPlayerControl]: https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoPlayerControl.java "IVideoPlayerControl"
+* 1.1、请阅读 **[播放器API]**
+[播放器API]: https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoPlayerControl.java "播放器API"
 #### 2、控制器API
 * 2.1、请阅读 **[IVideoController]** 接口类
 [IVideoController]: https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoController.java "IVideoController"
