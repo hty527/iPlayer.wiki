@@ -51,7 +51,7 @@
 * 5.2.1、为什么有自定义Controller还要整个"自定义UI交互组件"出来？<br>
 因为Controller在处理交互比较复杂或功能比较多的场景下耦合性太高，于是Controller就拓展了自定义UI交互组件能力，可根据需要来添加自己的UI交互组件和任意自定义单个交互模块的UI组件。
 * 5.2.2、SDK提供了一套标题栏、底部控制栏、播放器状态(网络提示、播放失败)、播放完成、手势交互相应处理、Window窗口、列表模式 等UI交互组件。Controller的任意UI交互组件均支持自定义。
-* 5.2.3、自定义UI交互组件需要继承[BaseControllerWidget][8]，参考[IControllerView][9]接口示例：
+* 5.2.3、自定义UI交互组件需要继承[BaseControllerWidget][8]，参考[IControllerView][9]接口回调来实现自己的交互：
 
 [8]:https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/base/BaseControllerWidget.java "BaseControllerWidget"
 [9]:https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IControllerView.java "IControllerView"
@@ -136,7 +136,8 @@
     }
 ```
 ##### 5.4、使用SDK默认组件对象
-* 5.4.1、使用默认Controller+自定义交互组件时，SDK内部会为添加的每一个自定义UI组件绑定一个target，默认target请阅读[IVideoController][10]类。根据默认target寻找组件：
+* 5.4.1、使用默认Controller+自定义交互组件时，SDK内部会为添加的每一个自定义UI组件绑定一个target，默认target请阅读[IVideoController][10]类。
+* 根据默认target寻找组件：
 
 [10]:https://github.com/hty527/iPlayer/blob/main/iplayer/src/main/java/com/android/iplayer/interfaces/IVideoController.java "IVideoController"
 ```
@@ -159,9 +160,9 @@
 ```
 ##### 5.5、控制器场景
 ###### 5.5.1、场景介绍
-* SDK控制器内置5种场景，分别是：0：常规状态(包括竖屏、横屏)，1：activity小窗口，2：全局悬浮窗窗口，3：列表，4：Android8.0的画中画。 
+* SDK控制器内置5种场景，分别是：0：常规状态(包括竖屏、横屏)，1：Activity级别悬浮窗，2：全局悬浮窗，3：画中画悬浮窗，4：列表模式， 
 ###### 5.5.2、场景使用
-* 当场景变化时会回调到[IVideoController][10]的onPlayerScene(int playerScene)和[IControllerView][9]的onPlayerScene(int playerScene)方法。开发者可在控制器或UI交互组件中根据场景的变化做相应的UI交互变更。
+* 当场景变化时会回调到[IVideoController][10]的onPlayerScene和[IControllerView][9]的onPlayerScene方法。开发者可在控制器或UI交互组件中根据场景的变化做相应的UI交互变更。
 
 ###### 5.5.3、自定义场景
 * 为方便播放器应用于不同场景，SDK支持自定义场景设置，用户可根据自己的场景来实现不同的UI交互。
@@ -171,7 +172,7 @@
 ```
 #### 6、全屏播放
 ##### 6.1、横竖屏切换
-* 6.1.1、支持横竖屏切换播放，需在AndroidManifest中所在的Activity申明如下属性：
+* 6.1.1、如需支持横竖屏切换播放，需在AndroidManifest中所在的Activity申明如下属性：
 ```
     android:configChanges="orientation|screenSize"
 ```
@@ -275,7 +276,7 @@
     IVideoManager.getInstance().setInterceptTAudioFocus(false);
 ```
 #### 9、直播拉流
-* 9.1、SDK内部自带的系统MediaPlayer对直播流的拓展仅限于.m3u8格式，如需支持更多的直播流视频格式，请自定义解码器拓展。直播流相关请参考LivePlayerActivity类
+* 9.1、SDK内部自带的系统MediaPlayer对直播流的拓展仅限于.m3u8格式，如需支持更多的直播流视频格式，请自定义解码器拓展。直播流相关请参考[LivePlayerActivity][11]类
 
 [11]:https://github.com/hty527/iPlayer/blob/main/app/src/main/java/com/android/videoplayer/ui/activity/LivePlayerActivity.java "LivePlayerActivity"
 #### 10、收费试看模式
@@ -366,15 +367,41 @@
 [16]:https://github.com/hty527/iPlayer/blob/main/app/src/main/java/com/android/videoplayer/ui/activity/WindowGlobalPlayerActivity.java "WindowGlobalPlayerActivity"
 [17]:https://github.com/hty527/iPlayer/blob/main/app/src/main/java/com/android/videoplayer/pager/adapter/PagerPlayerAdapter.java "PagerPlayerAdapter"
 ### 二、异常现象及注意点
-#### 1、全屏\小窗口播放无效
+#### 1、网络地址无法播放
+* 请检查AndroidManifest文件中是否声明INTERNET权限
+```
+    <!--播放网络视频需要声明此权限-->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--信任http明文-->
+    <application
+        android:usesCleartextTraffic="true">
+    </application>
+```
+
+#### 2、移动网络未出现交互提示
+* 请检查AndroidManifest文件中是否声明ACCESS_NETWORK_STATE权限
+```
+    <!--如您的播放器需要支持移动网路提示用户的交互,需要申明此权限,SDK用来检测网络状态-->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+```
+
+#### 3、全局悬浮窗口播放失败
+* 请检查AndroidManifest文件中是否声明SYSTEM_ALERT_WINDOW权限
+```
+    <!--如您的播放器需要支持全局悬浮窗窗口播放请申明此权限-->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+```
+
+#### 4、全屏\小窗口播放无效
 * 从列表或全局悬浮窗窗口转场跳转到Activity衔接继续播放场景下全屏、小窗口播放时全屏功能、手势设置屏幕亮度等和Activity相关的功能会失效。是因为播放器在上一个Activity创建并被添加到上一个Activity 的Window中，此时全屏、小窗口、屏幕亮度的结果会反馈给上一个Activity，
 解决办法：
 ```
     //给播放器设置一个ParentConttext 上下文
     mVideoPlayer.setParentContext(context);上下文传递当前Activity Context
 ```
-#### 2、播放器还原到竖屏位置
-* 2.1、播放器在开启全屏、小窗口播放后还原到竖屏状态时，可能会因为下面这种布局方式而产生错位问题
+#### 5、播放器还原到竖屏位置
+* 5.1、播放器在开启全屏、小窗口播放后还原到竖屏状态时，可能会因为下面这种布局方式而产生错位问题
 ```
     <?xml version="1.0" encoding="utf-8"?>
     <FrameLayout
@@ -410,20 +437,20 @@
         </FrameLayout>
     </FrameLayout>
 ```
-#### 3、混合语言兼容方案
-##### 3.1、Flutter
+#### 6、混合语言兼容方案
+##### 6.1、Flutter
 * 3.1.1、将此播放器SDK应用到Android原生和Flutter混合开发使用时，会出现全屏功能、Activity级别小窗、屏幕亮度设置功能无法使用，解决办法：
 ```
     //给播放器设置一个ParentConttext 上下文
     mVideoPlayer.setParentContext(context);上下文传递当前混合语言所在的宿主Activity Context
 ```
-#### 4、VideoController屏幕锁
-##### 4.1、屏幕锁禁用
-* 4.1.1、SDK内部提供的VideoController默认开启了屏幕锁交互，关闭方法：
+#### 7、VideoController屏幕锁
+##### 7.1、屏幕锁禁用
+* 7.1.1、SDK内部提供的VideoController默认开启了屏幕锁交互，关闭方法：
 ```
     VideoController controller = new VideoController(mVideoPlayer.getContext());
     controller.showLocker(false);//禁止屏幕锁功能
 ```
-##### 4.2、自定义屏幕锁交互
-* 4.2.1、自定义Controller实现自己的屏幕锁交互
+##### 7.2、自定义屏幕锁交互
+* 7.2.1、自定义Controller实现自己的屏幕锁交互
 #### 更多文档持续更新中...
