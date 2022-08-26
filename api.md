@@ -96,15 +96,17 @@
     mController.addControllerWidget(toolBarView,functionBarView,gestureView,completionView,statusView,loadingView,windowView);
 ```
 ##### 5.3、使用自定义组件对象
-* 5.3.1、 在列表跳转到Activity转场播放、开启悬浮窗后转场到Activity等场景下，需要找到此前初始化播放器时设置的自定义交互UI组件。如下所示：
+* 5.3.1、 假设播放器在A界面初始化，如何在B界面找到此前在A界面设置的组定义交互组件并应用此组件对象？
 ```
-    //1、在添加控制器时，可调用BaseController的addControllerWidget(IControllerView controllerView,String target)两参方法
-    //   或在addControllerWidget之前设置Target，如：
+    //1、在给控制器设置自定义交互组件时，可为自定义组件设置target
     ControlToolBarView controlToolBarView=new ControlToolBarView(this);
-    controlToolBarView.setTarget(“target”);
-    mController.addControllerWidget(controlToolBarView,"toolBar");
-    //2、在需要使用此前添加的UI组件地方：
-    IControllerView controllerView = controller.findControlWidgetByTag(IVideoController.TARGET_CONTROL_TOOL);
+    controlToolBarView.setTarget("target");
+    mController.addControllerWidget(controlToolBarView);//添加到控制器
+    //或者：
+    mController.addControllerWidget(new ControlToolBarView(this),"target");//添加到控制器
+
+    //2、根据target寻找自定义交互组件
+    IControllerView controllerView = controller.findControlWidgetByTag("target");
     if(null!=controllerView&&controllerView instanceof ControlToolBarView){
         ControlToolBarView controlToolBarView= (ControlToolBarView) controllerView;
         controlToolBarView.showMenus(true,true,true);
@@ -121,8 +123,8 @@
         });
     }
 ```
-##### 5.4、找到SDK自带UI交互组件
-* 5.4.1、在调用mVideoPlayer.initController();时，SDK内部会为添加的每一个自定义UI组件绑定一个target，所有的target请阅读：IVideoController类。找到某个组件对象方法如下：
+##### 5.4、使用SDK默认组件对象
+* 5.4.1、使用默认Controller+自定义交互组件时，SDK内部会为添加的每一个自定义UI组件绑定一个target，默认target请阅读：IVideoController类。根据默认target寻找组件：
 ```
     IControllerView controllerView = controller.findControlWidgetByTag(IVideoController.TARGET_CONTROL_TOOL);
     if(null!=controllerView&&controllerView instanceof ControlToolBarView){
@@ -338,7 +340,7 @@
 #### 13、视频缓存
 * Demo的“防抖音”模块支持视频缓存和秒播，请参考PagerPlayerAdapter类的 //开始预加载 和 //结束预加载
 ### 二、异常现象及注意点
-#### 1、全屏、小窗口播放无效
+#### 1、全屏\小窗口播放无效
 * 从列表或全局悬浮窗窗口转场跳转到Activity衔接继续播放场景下全屏、小窗口播放时全屏功能、手势设置屏幕亮度等和Activity相关的功能会失效。是因为播放器在上一个Activity创建并被添加到上一个Activity 的Window中，此时全屏、小窗口、屏幕亮度的结果会反馈给上一个Activity，
 解决办法：
 ```
