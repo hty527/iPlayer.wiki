@@ -281,20 +281,59 @@
 #### 10、转场衔接播放
 ###### 10.1、列表转场
 
-###### 10.2、列悬浮窗转场
+###### 10.2、悬浮窗转场
 
 
-### 一、异常及注意点
-
-例如：
-1、播放器所在的父容器高度大于播放器高度时，退出全屏后播放器会还原到原本父容器的top位置。如果播放器需要在父容器中固定在某个位置，需要给播放器嵌套一层 View并且固定在某个位置。
-2、其他语言兼容方案：将播放器应用到flutter语言实现原生视频播放功能时，会出现无法启动全屏、activity级别悬浮窗小窗口播放，此时需要给播放器设置一个parent context,(下方是api调用示例)
-3、转场场景下全屏、小窗口播放播放问题
-4、自定义UI交互控制器
-5、自定义解码器
-6、多开支持
-7、转场播放
-8、全局悬浮窗点击处理
-9、试看交互
-10、如何找到播放器默认的titleBar组建？
+### 二、异常及注意点
+#### 1、全屏和小窗口播放无效
+* 从列表或全局悬浮窗窗口转场跳转到Activity衔接继续播放场景下全屏、小窗口播放时全屏功能、手势设置屏幕亮度等和Activity相关的功能会失效。是因为播放器在上一个Activity创建并被添加到上一个Activity 的Window中，此时全屏、小窗口、屏幕亮度的结果会反馈给上一个Activity，
+解决办法：
+```
+        //给播放器设置一个ParentConttext 上下文
+        mVideoPlayer.setParentContext(context);上下文传递当前Activity Context
+```
+#### 2、播放器还原到竖屏位置
+* 2.1、播放器在开启全屏、小窗口播放后还原到竖屏状态时，可能会因为下面这种布局方式而产生错位问题
+```
+        <?xml version="1.0" encoding="utf-8"?>
+        <FrameLayout
+            xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <com.android.iplayer.widget.VideoPlayer
+                android:id="@+id/video_player"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_gravity="center"
+                android:background="#000000">
+            </com.android.iplayer.widget.VideoPlayer>
+        </FrameLayout>
+```
+如布局所示：播放器父容器宽高大于播放器时，播放器设置了居中显示，但SDK在从全屏还原竖屏时会丢失居中属性。解决办法是给播放器嵌套一层ViewGroup：
+```
+        <?xml version="1.0" encoding="utf-8"?>
+        <FrameLayout
+            xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center">
+                <com.android.iplayer.widget.VideoPlayer
+                    android:id="@+id/video_player"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:background="#000000">
+                </com.android.iplayer.widget.VideoPlayer>
+            </FrameLayout>
+        </FrameLayout>
+```
+#### 3、混合语言兼容方案
+##### 3.1、Flutter
+* 将此播放器SDK应用到Android原生和Flutter混合使用时，会出现全屏功能、Activity级别小窗口功能无法使用，解决办法：
+```
+        //给播放器设置一个ParentConttext 上下文
+        mVideoPlayer.setParentContext(context);上下文传递当前混合语言所在的宿主Activity Context
+```
 #### 更多文档和功能介绍持续更新中。。。
