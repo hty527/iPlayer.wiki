@@ -5,7 +5,7 @@
 **更新内容：**<br/>
 >1. 视频画面渲染器支持自定义<br/>
 >2. 播放器新增设置画面旋转角度方法setDegree(int degree)<br/>
->3、自定义解码器createMediaPlayer改为非强制实现<br/>
+>3. 自定义解码器createMediaPlayer改为非强制实现<br/>
 ___
 ###  2.0.1
 **更新日期：** 2022-8-31<br/>
