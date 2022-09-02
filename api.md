@@ -7,28 +7,28 @@
 * 1.1、请阅读[IVideoPlayerControl][1]
 * 1.2、常用API
 ```
-    mVideoPlayer.setZoomModel(IMediaPlayer.MODE_ZOOM_TO_FIT);//居中显示,定宽等高 (更多缩放模式请参考IMediaPlayer设置)
-    mVideoPlayer.setLandscapeWindowTranslucent(true);//全屏模式下是否启用沉浸样式，默认关闭。辅以setZoomModel为IMediaPlayer.MODE_ZOOM_CROPPING效果最佳
-    mVideoPlayer.setLoop(true);//是否循环播放
-    mVideoPlayer.setProgressCallBackSpaceMilliss(300);//设置进度条回调间隔时间(毫秒)
-    mVideoPlayer.setSoundMute(false);//是否开启静音播放
+    mVideoPlayer.setZoomModel(IMediaPlayer.MODE_ZOOM_TO_FIT);//设置画面缩放\裁剪模式为居中显示,定宽等高 (更多缩放模式请参考IMediaPlayer设置)，默认为IMediaPlayer.MODE_ZOOM_CROPPING
+    mVideoPlayer.setLandscapeWindowTranslucent(true);//全屏播放下是否启用沉浸样式，默认关闭。辅以setZoomModel为IMediaPlayer.MODE_ZOOM_CROPPING效果最佳，默认为false
+    mVideoPlayer.setLoop(true);//是否循环播放，，默认为false
+    mVideoPlayer.setProgressCallBackSpaceMilliss(300);//设置进度条回调间隔时间(毫秒)，默认300毫秒
+    mVideoPlayer.setSoundMute(false);//是否开启静音播放，默认为false
     mVideoPlayer.setSpeed(1.0f);//设置播放倍速(默认正常即1.0f，区间：0.5f-2.0f)
-    mVideoPlayer.setMirror(false);//是否镜像显示
-    mVideoPlayer.setMobileNetwork(false);//移动网络下是否允许播放网络视频,需要声明权限：<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    mVideoPlayer.setInterceptTAudioFocus(true);//是否监听音频焦点状态，设置为true后SDK在监听焦点丢失时自动暂停播放
+    mVideoPlayer.setMirror(false);//是否镜像显示，默认为false
+    mVideoPlayer.setMobileNetwork(false);//移动网络下是否允许播放网络视频,如需网络提示交互需要声明权限：<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    mVideoPlayer.setInterceptTAudioFocus(true);//是否监听音频焦点状态，设置为true后SDK在监听焦点丢失时自动暂停播放，，默认为true
     mVideoPlayer.setPlayCompletionRestoreDirection(true);//横屏状态下播放完成是否自动还原到竖屏状态,默认为true
 ```
 #### 2、控制器API
 * 2.1、请阅读[IVideoController][2]
 * 2.2、常用API
 ```
-    mController.setTitle("测试地址播放");//视频标题(默认控制器横屏状态下可见)
-    mController.setPreViewTotalDuration("3600");//注意:设置虚拟总时长(一旦设置播放器内部走片段试看流程)，试看结束回调至OnControllerEventListener的onCompletion()方法
+    mController.setTitle("测试地址播放");//视频标题(默认控制器横屏状态下可见),所有UI交互组件都会收到setTitle回调
+    mController.setPreViewTotalDuration("3600");//注意:设置虚拟总时长(一旦设置播放器内部走片段试看流程)，试看结束回调至OnControllerEventListener的onCompletion()方法，启用试看流程时播放器必须设置为mVideoPlayer.setLoop(true);
     mController.setPlayerScene(IVideoController.SCENE_NOIMAL);//设置控制器应用场景
     //默认控制器独有api
     //mController.showLocker(true);//横屏状态下是否启用屏幕锁功能,默认开启
     //以下常用api的控制器需继承GestureController
-    //mController.setCanTouchInPortrait(true);//竖屏状态下是否开启手势交互,内部默认允许
+    //mController.setCanTouchInPortrait(true);//竖屏状态下是否开启手势交互,默认允许
     //mController.setCanTouchPosition(true);//设置是否可以滑动调节进度，默认可以
     //mController.setGestureEnabled(true);//是否开启手势控制，默认关闭，关闭之后，手势调节进度，音量，亮度功能将关闭
     //mController.setDoubleTapTogglePlayEnabled(true);//是否开启双击播放/暂停，默认关闭
