@@ -681,9 +681,10 @@
     //以下为可选依赖，请根据需要实现
     //implementation 'com.google.android.exoplayer:exoplayer-dash:2.18.1'//支持DASH内容
     //implementation "com.google.android.exoplayer:exoplayer-hls:2.18.1"//支持HLS内容
+    //implementation "com.google.android.exoplayer:exoplayer-rtsp:2.18.1"//rtsp直播流解码协议
+    //以下为自定义解码器场景根据需要实现，直接使用com.github.hty527.iPlayer:exo SDK时无需引用
     //implementation "com.google.android.exoplayer:exoplayer-smoothstreaming:2.18.1"//支持SmoothStreaming内容
     //implementation "com.google.android.exoplayer:exoplayer-transformer:2.18.1"//媒体转换功能，需要minSdkVersion>=21
-    //implementation "com.google.android.exoplayer:exoplayer-rtsp:2.18.1"//rtsp直播流解码协议
     //implementation 'com.google.android.exoplayer:exoplayer-ui:2.18.1'//用于ExoPlayer的UI组件和资源
 ```
 ##### 2.2、使用
