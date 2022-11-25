@@ -640,7 +640,7 @@
 #### 1、IJK解码器
 ##### 1.1、依赖
 ```
-    //对IJK解码器的二次封装实现
+    //对IJK解码器的二次封装实现（版本号与iPlayer SDK一致）
     implementation 'com.github.hty527.iPlayer:ijk:lastversion'
 ```
 * 请根据需要选择ABI平台
@@ -671,7 +671,7 @@
 ##### 2.1、依赖
 * SDK内部引用的EXO SDK版本号为：2.18.1
 ```
-    //对EXO解码器的二次封装实现，必须依赖
+    //对EXO解码器的二次封装实现，必须依赖（版本号与iPlayer SDK一致）
     implementation 'com.github.hty527.iPlayer:exo:lastversion'
     //SDK内部实现EXO解码器逻辑，必须依赖
     implementation 'com.google.android.exoplayer:exoplayer:2.18.1'//（必需）
