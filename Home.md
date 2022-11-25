@@ -638,7 +638,9 @@
 ### 二、第三方解码器
 * SDK默认使用系统MediaPlayer作为音视频解码器，SDK支持自定义任意解码器实现音视频解码。请阅读《自定义解码器》部分。
 #### 1、IJK解码器
+##### 1.1、依赖
 ```
+    //对IJK解码器的二次封装实现
     implementation 'com.github.hty527.iPlayer:ijk:lastversion'
 ```
 * 请根据需要选择ABI平台
@@ -649,24 +651,52 @@
             }
     }
 ```
-* 混淆
+##### 1.2、使用
+```
+    //开始播放视频前设置实现生效
+    mVideoPlayer.setOnPlayerActionListener(new OnPlayerEventListener() {
+        @Override
+        public AbstractMediaPlayer createMediaPlayer() {
+            return IjkPlayerFactory.create().createPlayer(LivePlayerActivity.this);
+        }
+    });
+```
+##### 1.3、混淆
 ```
     # IjkPlayer
     -keep class tv.danmaku.ijk.** { *; }
     -dontwarn tv.danmaku.ijk.**
 ```
 #### 2、EXO解码器
+##### 2.1、依赖
+* SDK内部引用的EXO SDK版本号为：2.18.1
 ```
+    //对EXO解码器的二次封装实现，必须依赖
     implementation 'com.github.hty527.iPlayer:exo:lastversion'
-    //SDK内部使用的EXO解码器版本：
-    implementation 'com.google.android.exoplayer:exoplayer:2.18.1'
-    implementation 'com.google.android.exoplayer:exoplayer-core:2.18.1'
-    implementation 'com.google.android.exoplayer:exoplayer-dash:2.18.1'
-    implementation "com.google.android.exoplayer:extension-rtmp:2.18.1"
-    implementation "com.google.android.exoplayer:exoplayer-hls:2.18.1"
-    implementation "com.google.android.exoplayer:exoplayer-rtsp:2.18.1"
+    //SDK内部实现EXO解码器逻辑，必须依赖
+    implementation 'com.google.android.exoplayer:exoplayer:2.18.1'//（必需）
+    implementation 'com.google.android.exoplayer:exoplayer-core:2.18.1'//核心功能（必需）
+    implementation "com.google.android.exoplayer:extension-rtmp:2.18.1"//rtmp直播流解码协议（必需）
+
+    //以下为可选依赖，请根据需要实现
+    //implementation 'com.google.android.exoplayer:exoplayer-dash:2.18.1'//支持DASH内容
+    //implementation "com.google.android.exoplayer:exoplayer-hls:2.18.1"//支持HLS内容
+    //implementation "com.google.android.exoplayer:exoplayer-smoothstreaming:2.18.1"//支持SmoothStreaming内容
+    //implementation "com.google.android.exoplayer:exoplayer-transformer:2.18.1"//媒体转换功能，需要minSdkVersion>=21
+    //implementation "com.google.android.exoplayer:exoplayer-rtsp:2.18.1"//rtsp直播流解码协议
+    //implementation 'com.google.android.exoplayer:exoplayer-ui:2.18.1'//用于ExoPlayer的UI组件和资源
 ```
-* 混淆
+##### 2.2、使用
+```
+    //开始播放视频前设置实现生效
+    mVideoPlayer.setOnPlayerActionListener(new OnPlayerEventListener() {
+        @Override
+        public AbstractMediaPlayer createMediaPlayer() {
+            return ExoPlayerFactory.create().createPlayer(LivePlayerActivity.this);
+        }
+    });
+```
+##### 2.3、混淆
 ```
     # ExoPlayer
     -keep class com.google.android.exoplayer2.** { *; }
