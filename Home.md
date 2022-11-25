@@ -673,10 +673,12 @@
 ```
     //对EXO解码器的二次封装实现，必须依赖（版本号与iPlayer SDK一致）
     implementation 'com.github.hty527.iPlayer:exo:lastversion'
+
     //SDK内部实现EXO解码器逻辑，必须依赖
-    implementation 'com.google.android.exoplayer:exoplayer:2.18.1'//（必需）
-    implementation 'com.google.android.exoplayer:exoplayer-core:2.18.1'//核心功能（必需）
-    implementation "com.google.android.exoplayer:extension-rtmp:2.18.1"//rtmp直播流解码协议（必需）
+    //以下为必须项，SDK内部已引用
+    //implementation 'com.google.android.exoplayer:exoplayer:2.18.1'//（必需）
+    //implementation 'com.google.android.exoplayer:exoplayer-core:2.18.1'//核心功能（必需）
+    //implementation "com.google.android.exoplayer:extension-rtmp:2.18.1"//rtmp直播流解码协议//（必需）
 
     //以下为可选依赖，请根据需要实现
     //implementation 'com.google.android.exoplayer:exoplayer-dash:2.18.1'//支持DASH内容
