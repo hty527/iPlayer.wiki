@@ -268,7 +268,7 @@
 ```
 #### 7、全屏播放(横/竖屏切换)
 ##### 7.1、横竖屏切换
-* 7.1.1、全屏播放api
+* 7.1.1、启动全屏播放api
 ```
     mVideoPlayer.startFullScreen();//开启全屏播放
 ```
@@ -316,7 +316,7 @@
 * 要实现类似Pad\TV横屏(或竖屏)下全屏播放效果，只需要在启动横屏播放前禁止Activity横竖屏切换即可
 ##### 8.1、禁止Activity横竖屏切换
 ```
-    mVideoPlayer.shutFullScreenOrientation();//关闭/退出全屏时旋转Activity方向，默认开启
+    mVideoPlayer.shutFullScreenOrientation();//关闭/退出全屏时是否旋转Activity方向，默认开启
 ```
 ##### 8.2、启动全屏播放
 ```
