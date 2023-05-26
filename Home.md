@@ -19,7 +19,7 @@
     mVideoPlayer.setInterceptTAudioFocus(true);//是否监听音频焦点状态，设置为true后SDK在监听焦点丢失时自动暂停播放，，默认为true
     mVideoPlayer.setPlayCompletionRestoreDirection(true);//横屏状态下播放完成是否自动还原到竖屏状态,默认为true
     mVideoPlayer.setAutoChangeOrientation(true);//是否开启重力旋转。当系统"自动旋转"开启+正在播放生效
-    mVideoPlayer.shutFullScreenOrientation();//开启/退出全屏时是否旋转Activity方向，默认开启
+    mVideoPlayer.shutFullScreenOrientation();//开启/退出全屏时禁止旋转Activity方向，默认开启
 ```
 #### 2、控制器API
 * 2.1、请阅读[IVideoController][2]
@@ -317,7 +317,7 @@
 * 要实现类似Pad\TV横屏(或竖屏)下全屏播放效果，只需要在启动横屏播放前禁止Activity横竖屏切换即可
 ##### 8.1、禁止Activity横竖屏切换
 ```
-    mVideoPlayer.shutFullScreenOrientation();//开启/退出全屏时是否旋转Activity方向，默认开启
+    mVideoPlayer.shutFullScreenOrientation();//开启/退出全屏时禁止旋转Activity方向，默认开启
 ```
 ##### 8.2、启动全屏播放
 ```
