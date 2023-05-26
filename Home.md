@@ -312,7 +312,7 @@
     videoPlayer.startFullScreen();//开启全屏播放
     videoPlayer.prepareAsync();//开始异步准备播放
 ```
-#### 8、全屏播放(非横/竖屏切换)
+#### 8、全屏播放
 * 要实现类似Pad\TV横屏(或竖屏)下全屏播放效果，只需要在启动横屏播放前禁止Activity横竖屏切换即可
 ##### 8.1、禁止Activity横竖屏切换
 ```
